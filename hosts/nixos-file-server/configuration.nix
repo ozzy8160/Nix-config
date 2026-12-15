@@ -47,6 +47,9 @@
       AllowUsers = null;
     };
   };
+  services.dbus.implementation = "dbus";
+
+
   #enable ftp
   services.vsftpd = {
     enable = true;
