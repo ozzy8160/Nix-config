@@ -8,7 +8,7 @@
       autoStart = true;
       volumes = [
         "/podman/navidrome/:/data"
-        "/mnt/vault3/music/:/music:ro"
+        "/mnt/vault3/@data/music/:/music:ro"
       ];
       environment = {
         # Optional: put your config options customization here. Examples:
