@@ -81,8 +81,8 @@
           rebootforce = "sudo shutdown -r -n now";
           sj = "ssh ryan@192.168.1.58";
           sg = "ssh ryan@192.168.1.39";
-          sn = "kitty +kitten ssh ryan@192.168.1.113";
-          revault = "sshfs -o allow_other,default_permissions ryan@192.168.1.114:/mnt/vault3 /mnt/vault3";
+          sn = "kitty +kitten ssh ryan@192.168.1.67";
+          revault = "sshfs -o allow_other,default_permissions ryan@192.168.1.67:/mnt/vault3/@data /mnt/vault3";
         };
       };
     };
