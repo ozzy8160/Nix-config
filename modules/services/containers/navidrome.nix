@@ -11,8 +11,8 @@
         "/mnt/vault3/@data/music/:/music:ro"
       ];
       environment = {
-        # Optional: put your config options customization here. Examples:
-        ND_LOGLEVEL = "debug";
+        ND_SCANSHEDULE = "@every 15m";
+        ND_LOGLEVEL = "info";
       };
     };
   };
