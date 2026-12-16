@@ -1,21 +1,26 @@
 {
   virtualisation.oci-containers.containers."jellyfin" = {
-      autoStart = true;
-      image = "jellyfin/jellyfin";
-      volumes = [
-        "/path/to/your/jellyfin/config:/config" # Host path : Container path
-        "/path/to/your/jellyfin/cache:/cache"
-        "/mnt/vault3:/vault3"
-      ];
-      ports = [
-        "8096:8096" # Main web interface port
-        "8920:8920" # Optional: HTTPS port
-        # Add other ports for DLNA, etc. if needed
-      ];
-      environment = {
-        # Optional: set user/group IDs for permission control
-        PUID = "1000"; 
-        PGID = "1000";
-      };
-    };
+    autoStart = true;
+    image = "jellyfin/jellyfin";
+    user = "1000:1000";
+    volumes = [
+      "/mnt/vault3/@data/jellyfin/config:/config"
+      "/mnt/vault3/@data/jellyfin/cache:/cache"
+      "/mnt/vault3/@data:/data"
+    ];
+    ports = [
+      "8096:8096"
+      "8920:8920"
+    ];
+  };
+
+  systemd.tmpfiles.rules = [
+    "d /mnt/vault3/@data/jellyfin 0755 1000 1000 -"
+    "d /mnt/vault3/@data/jellyfin/config 0755 1000 1000 -"
+    "d /mnt/vault3/@data/jellyfin/cache 0755 1000 1000 -"
+  ];
+
+  systemd.services.podman-jellyfin.unitConfig.RequiresMountsFor = [ "/mnt/vault3" ];
+
+  networking.firewall.allowedTCPPorts = [ 8096 ];
 }
