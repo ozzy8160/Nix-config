@@ -1,7 +1,7 @@
 {...}:
 {
   fileSystems."/mnt/vault3" = {
-    device = "ryan@192.168.1.114:/mnt/vault3";
+    device = "ryan@192.168.1.67:/mnt/vault3";
     fsType = "fuse.sshfs";
     options = [
       "nodev"
