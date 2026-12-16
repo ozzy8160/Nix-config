@@ -21,9 +21,6 @@
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILDarWWletcsNNavq9AQZr3I+3HE/6VaQlqPd0sdzSjG ryanpctech81@gmail.com" #GamingPC
     ];
-    packages = with pkgs; [
-      floorp-bin
-    ];
   };
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -47,6 +44,7 @@
       AllowUsers = null;
     };
   };
+  security.pam.services.vsftpd = {};
   services.dbus.implementation = "dbus";
 
 
