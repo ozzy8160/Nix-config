@@ -26,7 +26,7 @@
         peers = [
           {
             # Phone
-            publicKey = "PASTE_PHONE_PUB_KEY_HERE";
+            publicKey = "xtq8R9EV2r0thbLTO+9QO/42y6V3sKPID6h6KdM3JRQ=";
             allowedIPs = [ "10.100.0.2/32" ];
           }
         ];
