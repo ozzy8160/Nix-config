@@ -12,6 +12,7 @@
     };
 
     firewall = {
+      checkReversePath = "loose";
       allowedUDPPorts = [ 51820 ];
       # Allow Navidrome (4533) and Jellyfin (8096) over the WireGuard interface
       interfaces.wg0.allowedTCPPorts = [ 4533 8096 ];
