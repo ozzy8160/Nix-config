@@ -3,6 +3,7 @@
 {
   # Optional: installs `wg` and `wg-quick` so you can run `sudo wg show` anytime without nix-shell
   environment.systemPackages = [ pkgs.wireguard-tools ];
+  boot.kernelParams = [ "usbcore.autosuspend=-1" ];
 
   networking = {
     nat = {
