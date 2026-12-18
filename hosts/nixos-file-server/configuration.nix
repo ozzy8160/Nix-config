@@ -44,6 +44,12 @@
       AllowUsers = null;
     };
   };
+  services.tailscale.enable = true;
+
+  networking.firewall = {
+    trustedInterfaces = [ "tailscale0" ];
+    allowedUDPPorts = [ config.services.tailscale.port ];
+  };
   security.pam.services.vsftpd = {};
   services.dbus.implementation = "dbus";
 
