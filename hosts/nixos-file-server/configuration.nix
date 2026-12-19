@@ -54,25 +54,35 @@
   services.dbus.implementation = "dbus";
 
 
-  #enable ftp
   services.vsftpd = {
     enable = true;
     writeEnable = true;
     localUsers = true;
+    chrootLocalUser = true;
+    allowWriteableChroot = true;
     userlistEnable = true;
     userlist = [ "ryan" ];
-    # chrootLocalUser = true;
-    allowWriteableChroot = true;
+    # Optional FTPS (uncomment only if you generate /etc/ssl/vsftpd.pem and enable FTPS in your phone FTP app):
     # forceLocalDataSSL = true;
     # forceLocalLoginSSL = true;
     # rsaCertFile = "/etc/ssl/vsftpd.pem";
     extraConfig = ''
-      #   secomp_sandBox=NO
+      local_root=/mnt/vault3
+      local_umask=002
+      file_open_mode=0664
       pasv_enable=YES
       pasv_min_port=56250
       pasv_max_port=56250
-      '';
-  };
+    '';
+  };  # services.vsftpd = {
+  # enable = true;
+  # writeEnable = true;
+  # localUsers = true;
+  # extraConfig = ''
+  #   local_umask=002
+  #   file_open_mode=0664
+  # '';
+  #};
   # Open ports in the firewall.
   networking.firewall = {
     allowedTCPPorts = [ 21 22 80 81 443 8096 ];
