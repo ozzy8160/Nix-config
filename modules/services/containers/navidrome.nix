@@ -1,4 +1,5 @@
-{ config, pkgs, ... }:
+{ ... }:
+
 {
   virtualisation.oci-containers.containers = {
     navidrome = {
@@ -7,13 +8,18 @@
       user = "1000:1000";
       autoStart = true;
       volumes = [
-        "/podman/navidrome/:/data"
-        "/mnt/vault3/@data/music/:/music:ro"
+        "/podman/navidrome:/data"
+        "/mnt/vault3/@data/music:/music:ro"
       ];
       environment = {
-        ND_SCANSHEDULE = "@every 15m";
+        ND_SCANSCHEDULE = "@every 15m";
         ND_LOGLEVEL = "info";
+        ND_ENABLETRANSCODINGCONFIG = "true";
       };
     };
   };
+
+  systemd.tmpfiles.rules = [
+    "d /podman/navidrome 0755 1000 1000 -"
+  ];
 }
