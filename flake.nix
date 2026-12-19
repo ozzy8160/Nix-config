@@ -100,6 +100,7 @@
           ./modules/services/containers
           ./modules/hardware/gpu/igpu8.nix
           ./modules/hardware/drives/vault3.nix
+          ./modules/hardware/drives/btrfs_snapshot.nix
         ];
       };
     };
