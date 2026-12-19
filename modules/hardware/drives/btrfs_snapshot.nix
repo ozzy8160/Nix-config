@@ -14,7 +14,7 @@ let
       SNAPSHOT_DIR="/mnt/vault3/.snapshots"
       MAX_SNAPSHOTS=168
       PROTECTED_SUBVOL_ID="257"
-      DRY_RUN="true"
+      DRY_RUN="false"
 
       # Abort immediately if source subvolume is not mounted/present
       if ! btrfs subvolume show "$SOURCE_SUBVOL" >/dev/null 2>&1; then
