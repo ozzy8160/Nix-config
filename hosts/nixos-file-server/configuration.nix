@@ -58,7 +58,7 @@
     enable = true;
     writeEnable = true;
     localUsers = true;
-    chrootLocalUser = true;
+    chrootlocalUser = true;
     allowWriteableChroot = true;
     userlistEnable = true;
     userlist = [ "ryan" ];
