@@ -22,10 +22,10 @@ users.groups.mysql = {
     mariadb = {
       image = "lscr.io/linuxserver/mariadb:latest"; # Or a specific version
       environment = {
-        MYSQL_ROOT_PASSWORD = "sabbath2";
+        MYSQL_ROOT_PASSWORD = "password";
         MYSQL_DATABASE = "nginx_proxy_manager";
         MYSQL_USER = "npm_user";
-        MYSQL_PASSWORD = "sabbath2";
+        MYSQL_PASSWORD = "password";
       };
       volumes = [
         "/var/lib/mysql:/var/lib/mysql:z" # Mount a volume for persistent data
