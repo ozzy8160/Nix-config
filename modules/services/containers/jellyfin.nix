@@ -6,9 +6,8 @@
     volumes = [
       "/mnt/vault3/@data/jellyfin/config:/config"
       "/mnt/vault3/@data/jellyfin/cache:/cache"
-      "/mnt/vault3/@data:/data"
-    ];
-    ports = [
+      "/mnt/vault3/@data:/mnt/vault3"
+    ];    ports = [
       "8096:8096"
       "8920:8920"
     ];
