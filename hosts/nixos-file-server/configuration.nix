@@ -72,7 +72,7 @@
       file_open_mode=0664
       pasv_enable=YES
       pasv_min_port=56250
-      pasv_max_port=56250
+      pasv_max_port=56260
     '';
   };  # services.vsftpd = {
   # enable = true;
