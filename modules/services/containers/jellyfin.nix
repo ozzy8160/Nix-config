@@ -32,7 +32,7 @@
       "/mnt/vault3/@data/movies/unseen movies:/mnt/vault3/unseen movies"
 
       # Shows subfolders mapped 1:1 to /mnt/vault3/<name>
-      "/mnt/vault3/@data/shows/old tv:/mnt/vault3/old tv"
+      "/mnt/vault3/@data/shows/Old Tv:/mnt/vault3/old tv"
       "/mnt/vault3/@data/shows/starwars tv:/mnt/vault3/starwars tv"
       "/mnt/vault3/@data/shows/tv:/mnt/vault3/tv"
     ];
