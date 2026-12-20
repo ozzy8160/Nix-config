@@ -26,7 +26,7 @@
       "/mnt/vault3/@data/movies/guitar lessons:/mnt/vault3/guitar lessons"
       "/mnt/vault3/@data/movies/Horror:/mnt/vault3/Horror"
       "/mnt/vault3/@data/movies/kids movies:/mnt/vault3/kids movies"
-      "/mnt/vault3/@data/movies/scifi:/mnt/vault3/scifi"
+      "/mnt/vault3/@data/movies/Scifi:/mnt/vault3/scifi"
       "/mnt/vault3/@data/movies/starwars movies:/mnt/vault3/starwars movies"
       "/mnt/vault3/@data/movies/Super Hero:/mnt/vault3/Super Hero"
       "/mnt/vault3/@data/movies/unseen movies:/mnt/vault3/unseen movies"
