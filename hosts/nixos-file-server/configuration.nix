@@ -58,6 +58,7 @@
     enable = true;
     writeEnable = true;
     localUsers = true;
+    localRoot="/mnt/vult3/@data";
     chrootlocalUser = true;
     allowWriteableChroot = true;
     userlistEnable = true;
@@ -67,7 +68,6 @@
     # forceLocalLoginSSL = true;
     # rsaCertFile = "/etc/ssl/vsftpd.pem";
     extraConfig = ''
-      local_root=/mnt/vault3
       local_umask=002
       file_open_mode=0664
       pasv_enable=YES
