@@ -21,8 +21,12 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    floorp = {
+      url = "github:Floorp-Projects/Floorp-Nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
-  outputs = { self, nixpkgs, systems, nvim-config, nixos-generators, nix-index-database, disko, ... }@ inputs:
+  outputs = { self, nixpkgs, systems, nvim-config, nixos-generators, nix-index-database, disko, floorp, ... }@ inputs:
   let
     system = "x86_64-linux";
   in

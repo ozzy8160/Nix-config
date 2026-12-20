@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ floorp, pkgs, ... }:
 {
   imports =
     [ 
@@ -34,13 +34,14 @@
     isNormalUser = true;
     description = "ryan";
     extraGroups = [ "networkmanager" "wheel" "dialout" "qemu-libvirtd" "libvirtd" "corectrl" ];
-    packages = with pkgs; [
-      floorp-bin
-    ];
+    #   packages = with pkgs; [
+    #     floorp-bin
+    #   ];
   };
   environment.systemPackages = with pkgs; [
     timeshift
     nvtopPackages.intel
+    floorp.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
   hardware = {
     bluetooth = {
