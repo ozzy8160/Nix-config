@@ -3,13 +3,16 @@
     autoStart = true;
     image = "jellyfin/jellyfin";
     user = "1000:1000";
+    extraOptions = [
+      "--network=host"
+      "--device=/dev/dri:/dev/dri"
+      "--group-add=303"
+      "--group-add=26"
+    ];
     volumes = [
       "/mnt/vault3/@data/jellyfin/config:/config"
       "/mnt/vault3/@data/jellyfin/cache:/cache"
       "/mnt/vault3/@data:/mnt/vault3"
-    ];    ports = [
-      "8096:8096"
-      "8920:8920"
     ];
   };
 
