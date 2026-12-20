@@ -37,13 +37,36 @@
   #  openFirewall = true;
   #  };
   # Enable the OpenSSH daemon.
-  services.openssh = {
+    services.openssh = {
     enable = true;
+    sftpServerExecutable = "internal-sftp";
+    sftpFlags = [ "-d /mnt/vault3/@data" ];
     settings = {
       PasswordAuthentication = true;
       AllowUsers = null;
+      Macs = [
+        "hmac-sha2-512-etm@openssh.com"
+        "hmac-sha2-256-etm@openssh.com"
+        "umac-128-etm@openssh.com"
+        "hmac-sha2-512"
+        "hmac-sha2-256"
+      ];
+      KexAlgorithms = [
+        "sntrup761x25519-sha512@openssh.com"
+        "curve25519-sha256"
+        "curve25519-sha256@libssh.org"
+        "ecdh-sha2-nistp256"
+        "ecdh-sha2-nistp384"
+        "ecdh-sha2-nistp521"
+        "diffie-hellman-group-exchange-sha256"
+        "diffie-hellman-group14-sha256"
+      ];
     };
   };
+
+
+
+
   services.tailscale.enable = true;
 
   networking.firewall = {
@@ -58,7 +81,7 @@
     enable = true;
     writeEnable = true;
     localUsers = true;
-    localRoot="/mnt/vult3/@data";
+    localRoot="/mnt/vault3/@data";
     chrootlocalUser = true;
     allowWriteableChroot = true;
     userlistEnable = true;
