@@ -6,6 +6,7 @@
       withUWSM = true;
     };
     environment.systemPackages = with pkgs; [
+      awww
       blueman
       brightnessctl
       dunst
@@ -14,7 +15,6 @@
       hyprcursor
       hyprlock
       hypridle
-      hyprpaper
       hyprpolkitagent
       kdePackages.kdenlive
       nemo
