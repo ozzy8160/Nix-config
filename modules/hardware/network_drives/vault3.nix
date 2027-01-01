@@ -1,5 +1,10 @@
-{...}:
+{ ... }:
 {
+  boot.supportedFilesystems = [ "fuse.sshfs" ];
+  
+  # Required because you are using the "allow_other" mount option
+  programs.fuse.userAllowOther = true;
+
   fileSystems."/mnt/vault3" = {
     device = "ryan@192.168.1.67:/mnt/vault3";
     fsType = "fuse.sshfs";
@@ -9,15 +14,21 @@
       "allow_other"
       "_netdev"
       "x-systemd.automount"
+      "noauto"
       "nofail"
-      # Essential: Ensure the root user can read this file
+
+      # Authentication & Host Key Verification for root/systemd
       "IdentityFile=/home/ryan/.ssh/id_ed25519"
-      # Optional but recommended for stable mounts
+      "UserKnownHostsFile=/home/ryan/.ssh/known_hosts"
+      "StrictHostKeyChecking=accept-new"
+
+      # Ownership & Stability
+      "idmap=user"
+      "uid=1000"
+      "gid=100"
       "reconnect"
       "ServerAliveInterval=15"
-      "idmap=user"
+      "ServerAliveCountMax=3"
     ];
   };
-  # Ensure the fuse module and sshfs are available
-  boot.supportedFilesystems = [ "fuse.sshfs" ];
 }

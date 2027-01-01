@@ -40,7 +40,7 @@
   };
   environment.systemPackages = with pkgs; [
     timeshift
-    nvtopPackages.intel
+    nvtop
     floorp.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
   hardware = {
