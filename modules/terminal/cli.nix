@@ -37,6 +37,7 @@
       pay-respects
       rclone
       ripgrep
+      rip2
       sftpman
       smartmontools
       sshfs
